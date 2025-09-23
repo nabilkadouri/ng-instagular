@@ -1,0 +1,161 @@
+<section
+  class="relative h-[600px] md:h-[700px] overflow-hidden bg-gradient-to-br from-purple-600 to-pink-500 text-white"
+>
+  <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+    @if(!isLoggedIn()) {
+    <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+      Connectez-vous. Partagez. Inspirez.
+    </h1>
+    <p class="text-xl md:text-2xl max-w-2xl mb-8 opacity-90">
+      Découvrez une communauté vibrante, partagez vos moments et laissez-vous inspirer par des
+      millions d'histoires.
+    </p>
+    <a
+      routerLink="/register"
+      class="bg-white text-purple-600 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 hover:scale-105 transition duration-300 ease-in-out transform"
+    >
+      Rejoignez la communauté
+    </a>
+    } @else {
+    <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+      Partagez votre histoire.
+    </h1>
+    <p class="text-xl md:text-2xl max-w-2xl mb-8 opacity-90">
+      Votre public attend de voir ce que vous avez à partager.
+    </p>
+    <button
+      (click)="showModal.set(true)"
+      class="bg-white text-purple-600 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 hover:scale-105 transition duration-300 ease-in-out transform"
+    >
+      Ajouter une publication
+    </button>
+    }
+  </div>
+
+  <div class="absolute bottom-0 left-0 right-0 p-8 flex justify-center space-x-4 md:space-x-8 z-20">
+    <div
+      class="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full flex items-center justify-center p-1 border-4 border-pink-400 shadow-xl transform hover:-translate-y-2 transition duration-300 ease-in-out cursor-pointer"
+    >
+      <img
+        class="w-full h-full object-cover rounded-full"
+        src="https://i.pravatar.cc/150?img=1"
+        alt="Profile Story 1"
+      />
+    </div>
+    <div
+      class="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full flex items-center justify-center p-1 border-4 border-purple-400 shadow-xl transform hover:-translate-y-2 transition duration-300 ease-in-out cursor-pointer"
+    >
+      <img
+        class="w-full h-full object-cover rounded-full"
+        src="https://i.pravatar.cc/150?img=2"
+        alt="Profile Story 2"
+      />
+    </div>
+    <div
+      class="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full items-center justify-center p-1 border-4 border-yellow-400 shadow-xl transform hover:-translate-y-2 transition duration-300 ease-in-out cursor-pointer hidden md:flex"
+    >
+      <img
+        class="w-full h-full object-cover rounded-full"
+        src="https://i.pravatar.cc/150?img=3"
+        alt="Profile Story 3"
+      />
+    </div>
+    <div
+      class="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full items-center justify-center p-1 border-4 border-blue-400 shadow-xl transform hover:-translate-y-2 transition duration-300 ease-in-out cursor-pointer hidden lg:flex"
+    >
+      <img
+        class="w-full h-full object-cover rounded-full"
+        src="https://i.pravatar.cc/150?img=4"
+        alt="Profile Story 4"
+      />
+    </div>
+  </div>
+</section>
+
+@if (showModal()) {
+<div class="fixed inset-0 z-50 overflow-y-auto bg-opacity-75 flex justify-center items-center">
+  <div class="bg-white rounded-lg p-6 max-w-lg w-full m-4">
+    <app-publication-modal [(open)]="showModal">
+      <div class="p-4 sm:p-6">
+        <form [formGroup]="form" (ngSubmit)="submitPublication()" class="mt-4 space-y-4">
+          <div>
+            <label for="caption" class="block text-sm font-medium text-gray-700 mb-2">Titre</label>
+            <input
+              id="caption"
+              name="caption"
+              formControlName="title"
+              type="text"
+              class="shadow-sm focus:ring-blue-500 focus:border-blue-500 mt-1 block w-full sm:text-sm border border-gray-300 rounded-md p-2"
+              placeholder="Ajouter un titre"
+            />
+          </div>
+          <div>
+            <label for="media-upload" class="block text-sm font-medium text-gray-700 mb-2"
+              >Ajouter une photo</label
+            >
+            <div
+              class="mt-1 flex justify-center items-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md cursor-pointer hover:border-blue-400 transition duration-300 ease-in-out"
+              (click)="fileInput.click()"
+            >
+              <div class="space-y-1 text-center">
+                <svg
+                  class="mx-auto h-12 w-12 text-gray-400"
+                  stroke="currentColor"
+                  fill="none"
+                  viewBox="0 0 48 48"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <div class="flex text-sm text-gray-600">
+                  <p class="pl-1">
+                    Glissez et déposez ou
+                    <span class="text-blue-600 font-medium hover:text-blue-500">parcourir</span>
+                  </p>
+                </div>
+                <p class="text-xs text-gray-500">PNG, JPG, GIF jusqu'à 10MB</p>
+              </div>
+            </div>
+            <input
+              #fileInput
+              id="media-upload"
+              name="media-upload"
+              type="file"
+              class="sr-only"
+              (change)="onFileSelected($event)"
+            />
+          </div>
+
+          <div>
+            <label for="caption" class="block text-sm font-medium text-gray-700 mb-2"
+              >Légende</label
+            >
+            <textarea
+              id="caption"
+              name="caption"
+              formControlName="description"
+              rows="3"
+              class="shadow-sm focus:ring-blue-500 focus:border-blue-500 mt-1 block w-full sm:text-sm border border-gray-300 rounded-md p-2"
+              placeholder="Écrivez une légende... #hashtags"
+            ></textarea>
+          </div>
+
+          <div class="mt-5 sm:mt-6">
+            <button
+              type="submit"
+              class="inline-flex justify-center w-full rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:text-sm transition duration-150"
+            >
+              Publier
+            </button>
+          </div>
+        </form>
+      </div>
+    </app-publication-modal>
+  </div>
+</div>
+}

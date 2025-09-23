@@ -1,0 +1,20 @@
+<app-hero />
+ @if(posts.isLoading()) {
+<p>loading posts...</p>
+} @else { @if(posts.hasValue() && posts.value().totalElements > 0) {
+<section>
+  <div class="my-10">
+    <h2 class="text-4xl font-bold mb-8 text-purple-800 text-center">Votre fil d'actualité</h2>
+    <p class="text-xl text-gray-600 dark:text-gray-300 text-center mb-10">
+      Les moments qui comptent, réunis pour vous.
+    </p>
+    <div class="">
+      <app-picture-list [pictures]="posts.value().content" />
+      <app-router-pagination [pageNumber]="pageNumber()" [paginated]="posts.value()" />
+    </div>
+  </div>
+</section>
+} @else {
+<p>Il n'y a aucun poste</p>
+} }
+<app-about />

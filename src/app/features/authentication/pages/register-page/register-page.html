@@ -1,0 +1,17 @@
+<div
+  class="flex flex-col items-center justify-center min-h-auto py-30 bg-gradient-to-br from-purple-600 to-pink-500 dark:bg-gray-900 p-4"
+>
+  <div
+    class="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-lg dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+  >
+    <div class="flex flex-col items-center space-y-4">
+      <img src="/images/logo.png" alt="Instagular Logo" class="h-20 w-20" />
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Inscription</h2>
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        Inscrivez-vous pour voir les photos de vos amis.
+      </p>
+    </div>
+    <app-register-form (submitForm)="register($event)"/>
+
+  </div>
+</div>
