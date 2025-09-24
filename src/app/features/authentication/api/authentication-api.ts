@@ -38,6 +38,8 @@ export class AuthenticationApi {
       );
   }
 
+  
+
   logout() {
     this.user.set(null);
     localStorage.clear();

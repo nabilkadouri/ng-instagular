@@ -35,7 +35,7 @@ export class PostService {
     return this.http.post<Upload>('/api/picture/upload', formData);
   }
 
-  addLike(id: Signal<number>) {
-    return httpResource<Post>(()=> environment.serverUrl + `/api/picture/ ${id()}/like`);
-  }
+  addLike(id: number) {
+    return this.http.patch<Post>(`/api/picture/${id}/like`, null);
+}
 }
